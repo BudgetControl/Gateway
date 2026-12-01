@@ -92,6 +92,19 @@ class StatsController extends Controller {
         return $this->handleApiResponse($apiResponse, 'total planned');
     }
 
+    public function weeklyBalances(Request $request, Response $response): Response
+    {
+        $wsid = $this->getWorkspaceUuid($request);
+        $basePath = $this->routes['stats'];
+        $body = $request->getParsedBody();
+        $apiResponse = $this->httpClient()->post("$basePath/$wsid/weekly-balances", [
+            'weeks' => $body['weeks'] ?? null,
+            'timezone' => $body['timezone'] ?? 'UTC',
+            'wallet' => $body['wallet'] ?? null,
+        ]);
+        return $this->handleApiResponse($apiResponse, 'weekly balances')->withHeader('Cache-Control', 'private, no-store');
+    }
+
     public function entries(Request $request, Response $response): Response
     {
         $wsid = $this->getWorkspaceUuid($request);
