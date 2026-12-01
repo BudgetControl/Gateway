@@ -38,4 +38,7 @@ $app->group('/api', function ($group) {
 ->add(\Budgetcontrol\Gateway\Http\Middleware\AuthMiddleware::class)
 ->add(new \Budgetcontrol\Gateway\Http\Middleware\CachingMiddleware());
 
+// Forecasts change at week/month boundaries and when scheduled jobs update balances.
+$app->post('/api/stats/weekly-balances', [\Budgetcontrol\Gateway\Http\Controllers\StatsController::class, 'weeklyBalances'])
+    ->add(\Budgetcontrol\Gateway\Http\Middleware\AuthMiddleware::class);
 
