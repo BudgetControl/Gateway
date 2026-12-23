@@ -42,3 +42,6 @@ $app->group('/api', function ($group) {
 $app->post('/api/stats/weekly-balances', [\Budgetcontrol\Gateway\Http\Controllers\StatsController::class, 'weeklyBalances'])
     ->add(\Budgetcontrol\Gateway\Http\Middleware\AuthMiddleware::class);
 
+$app->get('/api/stats/reports/expenses', [\Budgetcontrol\Gateway\Http\Controllers\ExpenseReportController::class, 'download'])
+    ->add(\Budgetcontrol\Gateway\Http\Middleware\AuthMiddleware::class);
+
