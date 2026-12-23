@@ -10,7 +10,20 @@ permissions:
 
 
 jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    name: run-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: vendor/bin/phpunit --no-configuration --do-not-cache-result Test/AuthSessionProxyTest.php Test/WeeklyBalancesProxyTest.php
+
   deploy_job:
+    needs: run-tests
     runs-on: ubuntu-latest
     environment: prod
     name: deploy
@@ -36,4 +49,3 @@ jobs:
             password: ${{ secrets.SFTP_PASSWORD }}
             port: 22
             script: docker exec budgetcontrol-gateway composer install
-  
