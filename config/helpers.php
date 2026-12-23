@@ -54,8 +54,9 @@ if (!function_exists('cache_tags_mapping')) {
         $tags = [
             'budget' => ['stats', 'entry', 'budget', 'budgets'],
             'budgets' => ['stats', 'entry', 'budget', 'budgets'],
-            'entry' => ['stats', 'budget', 'wallet', 'find', 'entry','budgets','payees', 'debt', 'debits'],
-            'wallet' => ['stats', 'wallet', 'entry', 'find', 'debt', 'debits'],
+            'entry' => ['stats', 'budget', 'wallet', 'find', 'entry','budgets','payees'],
+            'wallet' => ['stats', 'wallet'],
+            'sync' => ['stats', 'wallet', 'entry', 'find', 'budget', 'budgets', 'label', 'debt', 'debits', 'payees'],
             'label' => ['entry', 'stats', 'label'],
             'goals' => ['stats', 'goals'],
             'debt' => ['stats', 'entry', 'wallet', 'debt', 'debits','payees'],

@@ -34,6 +34,7 @@ class CacheInvalidationMiddleware implements MiddlewareInterface
         if (in_array($method, ['POST', 'PUT', 'DELETE', 'PATCH']) && $response->getStatusCode() < 400) {
             // Ottieni il percorso per determinare quali chiavi di cache invalidare
             $path = $request->getUri()->getPath();
+            if (str_starts_with($path, '/api/sync/') && $path !== '/api/sync/sync') return $response;
 
             Log::info('Invalidazione cache per ' . $path . ' dopo richiesta ' . $method);
 

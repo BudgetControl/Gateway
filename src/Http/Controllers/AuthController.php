@@ -35,13 +35,13 @@ class AuthController extends Controller
             return $response->withStatus(401)->withHeader('Content-Type', 'application/json');
         }
 
-        $authToken = $apiResponse->getHeader('Authorization');
+        $authToken = $apiResponse->getHeaderLine('Authorization');
         if (empty($authToken)) {
             $response->getBody()->write(json_encode(['message' => 'You are not authenticated']));
             return $response->withStatus(401)->withHeader('Content-Type', 'application/json');
         }
 
-        $response->getBody()->write(json_encode(['message' => 'You are authenticated', 'authToken' => $authToken]));
+        $response->getBody()->write(json_encode(['message' => 'You are authenticated', 'authToken' => $authToken, 'token' => $authToken]));
         return $response->withStatus(200)
             ->withHeader('Content-Type', 'application/json')
             ->withHeader('Authorization', 'Bearer ' . $authToken);
@@ -73,6 +73,10 @@ class AuthController extends Controller
         ];
 
         $response->getBody()->write(json_encode($data));
+        $authToken = $apiResponse->getHeaderLine('Authorization');
+        if ($authToken !== '') {
+            $response = $response->withHeader('Authorization', 'Bearer ' . $authToken);
+        }
         return $response->withStatus(200)
             ->withHeader('Content-Type', 'application/json')
             ->withHeader('X-BC-Token', $decoded);
