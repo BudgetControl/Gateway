@@ -56,6 +56,7 @@ if (!function_exists('cache_tags_mapping')) {
             'budgets' => ['stats', 'entry', 'budget', 'budgets'],
             'entry' => ['stats', 'budget', 'wallet', 'find', 'entry','budgets','payees'],
             'wallet' => ['stats', 'wallet'],
+            'sync' => ['stats', 'wallet', 'entry', 'find', 'budget', 'budgets', 'label', 'debt', 'debits', 'payees'],
             'label' => ['entry', 'stats', 'label'],
             'goals' => ['stats', 'goals'],
             'debt' => ['stats', 'entry', 'wallet', 'debt', 'debits','payees'],
